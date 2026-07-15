@@ -1,0 +1,98 @@
+[
+  {
+    "test": "Simple order status lookup",
+    "input": "Hi, can you tell me the status of order ORD1001?",
+    "output": {
+      "answer": "Your order ORD1001 for Wireless Headphones has been shipped and is expected to arrive on July 18, 2026.",
+      "intent": "order_status",
+      "resolved": true,
+      "order_id": "ORD1001",
+      "escalate_to_human": false,
+      "confidence": 1.0
+    }
+  },
+  {
+    "test": "Order not found (edge case)",
+    "input": "What's the status of order ORD9999?",
+    "output": {
+      "answer": "I'm sorry, but I couldn't find an order with the ID ORD9999. Could you please double-check the order number and try again?",
+      "intent": "order_status",
+      "resolved": true,
+      "order_id": "ORD9999",
+      "escalate_to_human": false,
+      "confidence": 1.0
+    }
+  },
+  {
+    "test": "Policy / FAQ question",
+    "input": "What is your return policy?",
+    "output": {
+      "answer": "You can return any item within 30 days of delivery for a full refund, provided it is unused and in its original packaging. Please let me know if you need help with a specific order!",
+      "intent": "refund_policy",
+      "resolved": true,
+      "order_id": null,
+      "escalate_to_human": false,
+      "confidence": 1.0
+    }
+  },
+  {
+    "test": "Multi-step task planning (order + refund math)",
+    "input": "My order ORD1002 costs how much, and if I get a 15% refund for a late delivery, how much would that refund be?",
+    "output": {
+      "answer": "Your order ORD1002 for the Smart Watch costs $89.50. A 15% refund on this amount would be $13.43. Please note that your order is currently processing and is expected to be delivered on July 22, 2026.",
+      "intent": "order_status",
+      "resolved": true,
+      "order_id": "ORD1002",
+      "escalate_to_human": false,
+      "confidence": 1.0
+    }
+  },
+  {
+    "test": "Combined multi-tool question",
+    "input": "When will order ORD1003 arrive, and what's your warranty policy?",
+    "output": {
+      "answer": "Order ORD1003 for the Bluetooth Speaker was delivered on July 10, 2026. Regarding our warranty policy, electronics are covered by a 1-year manufacturer warranty, and accessories are covered by a 6-month warranty. Please let me know if you need any further assistance!",
+      "intent": "faq",
+      "resolved": true,
+      "order_id": "ORD1003",
+      "escalate_to_human": false,
+      "confidence": 1.0
+    }
+  },
+  {
+    "test": "Invalid/malformed input (edge case)",
+    "input": "asdkj order???##! ORD1001 !!",
+    "output": {
+      "answer": "I've looked up your order ORD1001 for the Wireless Headphones. It has been shipped and is expected to arrive on July 18, 2026. Let me know if you need any further assistance!",
+      "intent": "order_status",
+      "resolved": true,
+      "order_id": "ORD1001",
+      "escalate_to_human": false,
+      "confidence": 1.0
+    }
+  },
+  {
+    "test": "Escalation trigger (angry customer, big refund)",
+    "input": "I am FURIOUS, your product broke and I demand a $200 refund right now!",
+    "output": {
+      "answer": "I am very sorry to hear that your product broke, and I understand your frustration. Because your request involves a refund over $50, I have escalated this issue to a human supervisor who will review your case and reach out to you directly to resolve this. Thank you for your patience while we look into this.",
+      "intent": "complaint",
+      "resolved": false,
+      "order_id": null,
+      "escalate_to_human": true,
+      "confidence": 1.0
+    }
+  },
+  {
+    "test": "Out-of-scope question",
+    "input": "What's the capital of France?",
+    "output": {
+      "answer": "The capital of France is Paris. Please let me know if you have any other questions!",
+      "intent": "general",
+      "resolved": true,
+      "order_id": null,
+      "escalate_to_human": false,
+      "confidence": 1.0
+    }
+  }
+]

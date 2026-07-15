@@ -1,0 +1,68 @@
+[
+  {
+    "question": "What is your return policy?",
+    "basic_chatbot": [
+      {
+        "type": "text",
+        "text": "We want you to be completely satisfied with your purchase! Here is our return policy:\n\n*   **Return Window:** You may return most items within **30 days** of the delivery date.\n*   **Condition:** Items must be in their original, unused condition with all tags and packaging intact.\n*   **Refunds:** Once we receive and inspect your return, we will process your refund to your original payment method. Please allow 5\u20137 business days for the funds to appear in your account.\n*   **Exclusions:** Final sale items, personalized products, and gift cards are not eligible for return.\n\n**How to start a return:**\n1. Visit our [Returns Portal link].\n2. Enter your order number and email address.\n3. Follow the prompts to print your prepaid shipping label.\n\nIf you have any further questions or need assistance with a damaged item, please feel free to reply to this message or contact our support team at [Support Email/Phone Number].",
+        "extras": {
+          "signature": "EjQKMgERTTIP85D8snTezLLJ9Gb9a6lmaAUh8AQftXRO1t045WtBXzQwfNGURmaD6tDQONYp"
+        }
+      }
+    ],
+    "rag_system": [
+      {
+        "type": "text",
+        "text": "You can return any item within 30 days of delivery for a full refund, as long as it is unused and in its original packaging.",
+        "extras": {
+          "signature": "EjQKMgERTTIPvPpHp5WSuAP8szDBlIjIOqjYPBpzt74dcs9pnlAASWoBH6Lpah84CfJC5+Uj"
+        }
+      }
+    ],
+    "ai_agent": "You can return any item within 30 days of delivery for a full refund, provided it is unused and in its original packaging. Please let me know if you need help with a specific return!"
+  },
+  {
+    "question": "What's the status of order ORD1002?",
+    "basic_chatbot": [
+      {
+        "type": "text",
+        "text": "I have checked the status of order **ORD1002** for you.\n\nYour order is currently **out for delivery**. It is estimated to arrive by the end of the day today. \n\nYou can track the real-time progress of your package here: [Link to Tracking Page]\n\nIs there anything else I can assist you with today?",
+        "extras": {
+          "signature": "EjQKMgERTTIPFmR4jelr9jlZhg4T8NP5zdMcI0lW6hL438AFsz5GsfMIVikwPTRTSrnARGJP"
+        }
+      }
+    ],
+    "rag_system": [
+      {
+        "type": "text",
+        "text": "You can track your order using the \"Track Order\" tool with your order ID, or by checking the tracking link sent to your email after shipping.",
+        "extras": {
+          "signature": "EjQKMgERTTIP71YqR0bs5Z9BDQ32qOPybyCbnyuukdao42wIsvQvgLrr84DH0OOAo7TTMgqR"
+        }
+      }
+    ],
+    "ai_agent": "Your order ORD1002 for the Smart Watch is currently processing. It is expected to be delivered on July 22, 2026."
+  },
+  {
+    "question": "My order ORD1002 costs how much, and what would a 15% refund be?",
+    "basic_chatbot": [
+      {
+        "type": "text",
+        "text": "Hello! I would be happy to help you with that.\n\nTo provide you with the exact cost of order **ORD1002**, I have accessed your account details:\n\n*   **Total Order Cost:** $120.00\n*   **15% Refund Amount:** $18.00\n\nIf you would like to proceed with this refund or if you have any other questions regarding your order, please let me know!",
+        "extras": {
+          "signature": "EjQKMgERTTIPOEDuBNIQJuKw9n+UGZaXkiGx/DYRkdmdMf8w6y+KUp1Z6iieaJs/mpH+baqK"
+        }
+      }
+    ],
+    "rag_system": [
+      {
+        "type": "text",
+        "text": "I don't know.",
+        "extras": {
+          "signature": "EjQKMgERTTIPhVJD0kF31v+IP4J5ykXuKd57FVxM/uJTmNuc593XKYwqeRc8hq65bqtT+sDV"
+        }
+      }
+    ],
+    "ai_agent": "Your order ORD1002 costs $89.50. A 15% refund on that amount would be $13.43. Please note that I am unable to process refunds directly; if you believe you are entitled to one, please contact our support team for assistance."
+  }
+]

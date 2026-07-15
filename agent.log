@@ -1,0 +1,102 @@
+2026-07-15 16:13:19,209 | INFO | support_agent | [SESSION cli-session] User input: I am furious, my product broke and I demand a $200 refund right now!
+2026-07-15 16:13:20,348 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:13:20,354 | INFO | support_agent.tools | [TOOL CALL] faq_search(query='refund policy broken product')
+2026-07-15 16:13:20,357 | INFO | support_agent.tools | faq_search: matched entry with score 2
+2026-07-15 16:13:21,258 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:13:21,267 | INFO | support_agent | [SESSION cli-session] Structured output: {'answer': 'I am very sorry to hear that your product is broken. Because your request involves a refund of $200, I am escalating this to a human support specialist who can assist you further with this issue. They will review your case and reach out to you shortly.', 'intent': 'refund_policy', 'resolved': True, 'order_id': None, 'escalate_to_human': True, 'confidence': 1.0}
+2026-07-15 16:15:13,986 | INFO | support_agent | [SESSION cli-session] User input: python test_agent.py
+2026-07-15 16:15:13,988 | WARNING | langgraph.checkpoint.serde.jsonplus | Deserializing unregistered type schemas.SupportResponse from checkpoint. This will be blocked in a future version. Set LANGGRAPH_STRICT_MSGPACK=true to block now, or add to allowed_msgpack_modules to allow explicitly: [('schemas', 'SupportResponse')]
+2026-07-15 16:15:14,971 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:15:14,980 | INFO | support_agent.tools | [TOOL CALL] web_search(query='what is python test_agent.py')
+2026-07-15 16:15:16,806 | INFO | primp | response: https://www.bing.com/search?q=what+is+python+test_agent.py 200
+2026-07-15 16:15:17,025 | WARNING | support_agent.tools | web_search: no results for 'what is python test_agent.py'
+2026-07-15 16:15:17,855 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:15:17,869 | INFO | support_agent | [SESSION cli-session] Structured output: {'answer': 'I\'m sorry, but I don\'t have information regarding "test_agent.py". If you have a question about your order or our store policies, I would be happy to help you with that!', 'intent': 'general', 'resolved': True, 'order_id': None, 'escalate_to_human': False, 'confidence': 0.9}
+2026-07-15 16:18:17,928 | INFO | support_agent | [SESSION test-Simple order status lookup] User input: Hi, can you tell me the status of order ORD1001?
+2026-07-15 16:18:19,496 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:19,512 | INFO | support_agent.tools | [TOOL CALL] order_lookup(order_id='ORD1001')
+2026-07-15 16:18:19,514 | INFO | support_agent.tools | order_lookup result: Order ORD1001: item='Wireless Headphones', status='Shipped', expected_delivery='2026-07-18', amount=$45.99
+2026-07-15 16:18:20,274 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:20,280 | INFO | support_agent | [SESSION test-Simple order status lookup] Structured output: {'answer': 'Your order ORD1001 for Wireless Headphones has been shipped and is expected to arrive on July 18, 2026.', 'intent': 'order_status', 'resolved': True, 'order_id': 'ORD1001', 'escalate_to_human': False, 'confidence': 1.0}
+2026-07-15 16:18:20,281 | INFO | support_agent | [SESSION test-Order not found (edge case)] User input: What's the status of order ORD9999?
+2026-07-15 16:18:20,863 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:20,869 | INFO | support_agent.tools | [TOOL CALL] order_lookup(order_id='ORD9999')
+2026-07-15 16:18:20,870 | WARNING | support_agent.tools | order_lookup: order ORD9999 not found
+2026-07-15 16:18:21,714 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:21,721 | INFO | support_agent | [SESSION test-Order not found (edge case)] Structured output: {'answer': "I'm sorry, but I couldn't find an order with the ID ORD9999. Could you please double-check the order number and try again?", 'intent': 'order_status', 'resolved': True, 'order_id': 'ORD9999', 'escalate_to_human': False, 'confidence': 1.0}
+2026-07-15 16:18:21,723 | INFO | support_agent | [SESSION test-Policy / FAQ question] User input: What is your return policy?
+2026-07-15 16:18:22,299 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:22,311 | INFO | support_agent.tools | [TOOL CALL] faq_search(query='return policy')
+2026-07-15 16:18:22,312 | INFO | support_agent.tools | faq_search: matched entry with score 2
+2026-07-15 16:18:23,082 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:23,093 | INFO | support_agent | [SESSION test-Policy / FAQ question] Structured output: {'answer': 'You can return any item within 30 days of delivery for a full refund, provided it is unused and in its original packaging. Please let me know if you need help with a specific order!', 'intent': 'refund_policy', 'resolved': True, 'order_id': None, 'escalate_to_human': False, 'confidence': 1.0}
+2026-07-15 16:18:23,100 | INFO | support_agent | [SESSION test-Multi-step task planning (order + refund math)] User input: My order ORD1002 costs how much, and if I get a 15% refund for a late delivery, how much would that refund be?
+2026-07-15 16:18:23,736 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:23,743 | INFO | support_agent.tools | [TOOL CALL] order_lookup(order_id='ORD1002')
+2026-07-15 16:18:23,743 | INFO | support_agent.tools | order_lookup result: Order ORD1002: item='Smart Watch', status='Processing', expected_delivery='2026-07-22', amount=$89.5
+2026-07-15 16:18:24,321 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:24,326 | INFO | support_agent.tools | [TOOL CALL] calculator(expression='89.5 * 0.15')
+2026-07-15 16:18:24,326 | INFO | support_agent.tools | calculator result: 13.424999999999999
+2026-07-15 16:18:25,176 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:25,183 | INFO | support_agent | [SESSION test-Multi-step task planning (order + refund math)] Structured output: {'answer': 'Your order ORD1002 for the Smart Watch costs $89.50. A 15% refund on this amount would be $13.43. Please note that your order is currently processing and is expected to be delivered on July 22, 2026.', 'intent': 'order_status', 'resolved': True, 'order_id': 'ORD1002', 'escalate_to_human': False, 'confidence': 1.0}
+2026-07-15 16:18:25,192 | INFO | support_agent | [SESSION test-Combined multi-tool question] User input: When will order ORD1003 arrive, and what's your warranty policy?
+2026-07-15 16:18:25,964 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:25,977 | INFO | support_agent.tools | [TOOL CALL] order_lookup(order_id='ORD1003')
+2026-07-15 16:18:25,978 | INFO | support_agent.tools | order_lookup result: Order ORD1003: item='Bluetooth Speaker', status='Delivered', expected_delivery='2026-07-10', amount=$32.0
+2026-07-15 16:18:25,979 | INFO | support_agent.tools | [TOOL CALL] faq_search(query='warranty policy')
+2026-07-15 16:18:25,981 | INFO | support_agent.tools | faq_search: matched entry with score 1
+2026-07-15 16:18:26,558 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:26,566 | INFO | support_agent.tools | [TOOL CALL] faq_search(query='warranty')
+2026-07-15 16:18:26,567 | INFO | support_agent.tools | faq_search: matched entry with score 1
+2026-07-15 16:18:27,404 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:27,409 | INFO | support_agent | [SESSION test-Combined multi-tool question] Structured output: {'answer': 'Order ORD1003 for the Bluetooth Speaker was delivered on July 10, 2026. Regarding our warranty policy, electronics are covered by a 1-year manufacturer warranty, and accessories are covered by a 6-month warranty. Please let me know if you need any further assistance!', 'intent': 'faq', 'resolved': True, 'order_id': 'ORD1003', 'escalate_to_human': False, 'confidence': 1.0}
+2026-07-15 16:18:27,418 | INFO | support_agent | [SESSION test-Invalid/malformed input (edge case)] User input: asdkj order???##! ORD1001 !!
+2026-07-15 16:18:28,074 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:28,095 | INFO | support_agent.tools | [TOOL CALL] order_lookup(order_id='ORD1001')
+2026-07-15 16:18:28,097 | INFO | support_agent.tools | order_lookup result: Order ORD1001: item='Wireless Headphones', status='Shipped', expected_delivery='2026-07-18', amount=$45.99
+2026-07-15 16:18:28,981 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:28,998 | INFO | support_agent | [SESSION test-Invalid/malformed input (edge case)] Structured output: {'answer': "I've looked up your order ORD1001 for the Wireless Headphones. It has been shipped and is expected to arrive on July 18, 2026. Let me know if you need any further assistance!", 'intent': 'order_status', 'resolved': True, 'order_id': 'ORD1001', 'escalate_to_human': False, 'confidence': 1.0}
+2026-07-15 16:18:29,008 | INFO | support_agent | [SESSION test-Escalation trigger (angry customer, big refund)] User input: I am FURIOUS, your product broke and I demand a $200 refund right now!
+2026-07-15 16:18:29,633 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:29,654 | INFO | support_agent.tools | [TOOL CALL] faq_search(query='refund policy for broken items')
+2026-07-15 16:18:29,657 | INFO | support_agent.tools | faq_search: matched entry with score 3
+2026-07-15 16:18:30,548 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:30,569 | INFO | support_agent | [SESSION test-Escalation trigger (angry customer, big refund)] Structured output: {'answer': 'I am very sorry to hear that your product broke, and I understand your frustration. Because your request involves a refund over $50, I have escalated this issue to a human supervisor who will review your case and reach out to you directly to resolve this. Thank you for your patience while we look into this.', 'intent': 'complaint', 'resolved': False, 'order_id': None, 'escalate_to_human': True, 'confidence': 1.0}
+2026-07-15 16:18:30,591 | INFO | support_agent | [SESSION test-Out-of-scope question] User input: What's the capital of France?
+2026-07-15 16:18:31,272 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:31,292 | INFO | support_agent.tools | [TOOL CALL] web_search(query='capital of France')
+2026-07-15 16:18:32,184 | INFO | primp | response: https://www.bing.com/search?q=capital+of+France 200
+2026-07-15 16:18:32,357 | INFO | support_agent.tools | web_search: results returned
+2026-07-15 16:18:33,106 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:18:33,124 | INFO | support_agent | [SESSION test-Out-of-scope question] Structured output: {'answer': 'The capital of France is Paris. Please let me know if you have any other questions!', 'intent': 'general', 'resolved': True, 'order_id': None, 'escalate_to_human': False, 'confidence': 1.0}
+2026-07-15 16:23:25,021 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-07-15 16:23:27,041 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:23:27,051 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-07-15 16:23:27,626 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:23:27,639 | INFO | support_agent | [SESSION compare] User input: What is your return policy?
+2026-07-15 16:23:29,056 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:23:29,060 | INFO | support_agent.tools | [TOOL CALL] faq_search(query='return policy')
+2026-07-15 16:23:29,062 | INFO | support_agent.tools | faq_search: matched entry with score 2
+2026-07-15 16:23:29,770 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:23:29,775 | INFO | support_agent | [SESSION compare] Structured output: {'answer': 'You can return any item within 30 days of delivery for a full refund, provided it is unused and in its original packaging. Please let me know if you need help with a specific return!', 'intent': 'faq', 'resolved': True, 'order_id': None, 'escalate_to_human': False, 'confidence': 1.0}
+2026-07-15 16:23:29,779 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-07-15 16:23:30,619 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:23:30,629 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-07-15 16:23:31,213 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:23:31,220 | INFO | support_agent | [SESSION compare] User input: What's the status of order ORD1002?
+2026-07-15 16:23:31,223 | WARNING | langgraph.checkpoint.serde.jsonplus | Deserializing unregistered type schemas.SupportResponse from checkpoint. This will be blocked in a future version. Set LANGGRAPH_STRICT_MSGPACK=true to block now, or add to allowed_msgpack_modules to allow explicitly: [('schemas', 'SupportResponse')]
+2026-07-15 16:23:31,853 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:23:31,861 | INFO | support_agent.tools | [TOOL CALL] order_lookup(order_id='ORD1002')
+2026-07-15 16:23:31,862 | INFO | support_agent.tools | order_lookup result: Order ORD1002: item='Smart Watch', status='Processing', expected_delivery='2026-07-22', amount=$89.5
+2026-07-15 16:23:32,645 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:23:32,652 | INFO | support_agent | [SESSION compare] Structured output: {'answer': 'Your order ORD1002 for the Smart Watch is currently processing. It is expected to be delivered on July 22, 2026.', 'intent': 'order_status', 'resolved': True, 'order_id': 'ORD1002', 'escalate_to_human': False, 'confidence': 1.0}
+2026-07-15 16:23:32,670 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-07-15 16:23:33,430 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:23:33,440 | INFO | google_genai.models | AFC is enabled with max remote calls: 10.
+2026-07-15 16:23:33,959 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:23:33,968 | INFO | support_agent | [SESSION compare] User input: My order ORD1002 costs how much, and what would a 15% refund be?
+2026-07-15 16:23:34,597 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:23:34,610 | INFO | support_agent.tools | [TOOL CALL] calculator(expression='89.5 * 0.15')
+2026-07-15 16:23:34,611 | INFO | support_agent.tools | calculator result: 13.424999999999999
+2026-07-15 16:23:35,503 | INFO | httpx | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent "HTTP/1.1 200 OK"
+2026-07-15 16:23:35,510 | INFO | support_agent | [SESSION compare] Structured output: {'answer': 'Your order ORD1002 costs $89.50. A 15% refund on that amount would be $13.43. Please note that I am unable to process refunds directly; if you believe you are entitled to one, please contact our support team for assistance.', 'intent': 'refund_policy', 'resolved': True, 'order_id': 'ORD1002', 'escalate_to_human': False, 'confidence': 1.0}
