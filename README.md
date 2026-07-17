@@ -53,6 +53,16 @@ to arrive on 2026-07-18.
 [intent=order_status | resolved=True | escalate=False | confidence=0.95]
 ```
 
+## Run the web chat UI (Streamlit)
+
+For a real browser-based chat window instead of the terminal:
+```bash
+streamlit run streamlit_app.py
+```
+This opens a browser tab with a proper chat interface — type messages,
+see Nova's replies, and view resolved/escalated status for each answer.
+Great for demos.
+
 ## Run the test suite
 
 ```bash
@@ -75,6 +85,7 @@ correctly by calling the right tool.
 ```
 customer-support-agent/
 ├── agent.py              # Main agent: LLM, prompt, tools, memory, structured output
+├── streamlit_app.py        # Web chat UI (Streamlit)
 ├── tools.py               # 4 custom tools with error handling + logging
 ├── schemas.py              # Pydantic model for structured output
 ├── test_agent.py           # Test cases (normal + edge cases)
